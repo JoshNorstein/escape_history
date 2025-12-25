@@ -41,4 +41,9 @@ class Game extends Model
             ->withPivot(['role', 'score', 'experience', 'notes'])
             ->withTimestamps();
     }
+
+    public function images()
+    {
+        return $this->hasMany(GameImage::class);
+    }
 }

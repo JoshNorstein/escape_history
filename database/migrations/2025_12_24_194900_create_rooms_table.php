@@ -22,6 +22,16 @@ return new class extends Migration {
             $table->text('description')->nullable();
             $table->text('notes')->nullable();
 
+            $table->integer('min_players')->nullable();
+            $table->integer('max_players')->nullable();
+            $table->integer('duration_minutes')->nullable();
+            $table->decimal('min_price', 8, 2)->nullable();
+            $table->decimal('max_price', 8, 2)->nullable();
+            $table->string('audience_age')->nullable();
+            $table->boolean('is_combat_mode')->default(false);
+            $table->integer('rank')->default(0);
+            $table->string('image_url')->nullable();
+
             $table->timestamps();
             $table->softDeletes();
 

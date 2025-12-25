@@ -16,7 +16,32 @@ class Room extends Model
         'name',
         'description',
         'notes',
+        'min_players',
+        'max_players',
+        'duration_minutes',
+        'min_price',
+        'max_price',
+        'audience_age',
+        'is_combat_mode',
+        'rank',
+        'image_url',
     ];
+
+    protected $casts = [
+        'min_price' => 'decimal:2',
+        'max_price' => 'decimal:2',
+        'is_combat_mode' => 'boolean',
+    ];
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
 
     public function games()
     {
